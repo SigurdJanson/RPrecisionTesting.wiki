@@ -1,3 +1,31 @@
 = RPrecisionTesting
 
 I placed some code here that is about testing numeric precision of R functions. They do that by using an inverse function that is supposed to do the exact opposite of the function under investigation. I call this Reversion Testing. The goal is to create more awareness about the issues of numeric precision in R packages. Hopefully, someone of you out there can use this to develop better R code.
+
+== Floating Point Precision / Numerical Stability
+
+How can it be that this is true in R?
+```{r}
+0.1000000000000000055511151231257827021181583404541015625 == 0.1  # TRUE, honestly
+```
+
+Isn't R supposed to be precise? As a tool for data scientists and statisticians it should be. And, yet, there are many funny examples. Watch this:
+
+```{r}
+0.1 + 0.2 == 0.3  # This will be FALSE. You want proof? Try it.
+(0.1 + 0.2) - 0.3 # ==>  5.551115e-17
+```
+
+Such phenomena are quite normal when it comes to floating point arithmetic. If we are not careful, we can end up with code that drifts, , and finally breaks away. Hopefully, I can help someone out there to make it easier to (dis-) prove the numeric stability of your code.
+
+
+== Further Reading
+Look at some of these sources if you are interesting in finding out more.
+
+* Morey, R. (2016) [Numerical pitfalls in computing variance](https://www.r-bloggers.com/numerical-pitfalls-in-computing-variance/). accessed at 20200107
+* [R Inferno](https://www.burns-stat.com/pages/Tutor/R_inferno.pdf)
+* Goldberg, D. (1991) [What Every Computer Scientist Should Know About Floating-Point Arithmetic]( https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html)
+* StackExchange Question ["Solutions for floating point rounding errors"] (https://softwareengineering.stackexchange.com/questions/202843/solutions-for-floating-point-rounding-errors)
+* [The Python Tutorial, ch. 15](https://docs.python.org/3/tutorial/floatingpoint.html)
+* Rozman, M. G. [floating Point Guide](https://www.phys.uconn.edu/~rozman/Courses/P2200_15F/downloads/floating-point-guide-2015-10-15.pdf)
+* Schatz, V. [What you never wanted to know about floating point but will be forced to find out](https://www.volkerschatz.com/science/float.html)
